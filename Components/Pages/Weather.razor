@@ -1,0 +1,63 @@
+﻿@page "/weather"
+
+<h1>Weather Forecast</h1>
+
+<p>This component demonstrates showing weather data.</p>
+
+@if (forecasts == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>City</th>
+                <th>Temp. (°C)</th>
+                <th>Condition</th>
+                <th>Humidity (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.City</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.Condition</td>
+                    <td>@forecast.Humidity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private WeatherForecast[]? forecasts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Simulate asynchronous loading
+        await Task.Delay(500);
+
+        var cities = new[] { "Kathmandu", "Pokhara", "Biratnagar", "Lalitpur", "Bharatpur" };
+        var conditions = new[] { "Sunny", "Cloudy", "Rainy", "Stormy", "Snowy", "Foggy" };
+
+        forecasts = cities.Select(city => new WeatherForecast
+        {
+            City = city,
+            TemperatureC = Random.Shared.Next(0, 35),
+            Condition = conditions[Random.Shared.Next(conditions.Length)],
+            Humidity = Random.Shared.Next(30, 90)
+        }).ToArray();
+    }
+
+    private class WeatherForecast
+    {
+        public string? City { get; set; }
+        public int TemperatureC { get; set; }
+        public string? Condition { get; set; }
+        public int Humidity { get; set; }
+    }
+}
